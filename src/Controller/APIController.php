@@ -9,6 +9,7 @@ use DemosEurope\DemosplanAddon\Contracts\ApiRequest\Normalizer;
 use DemosEurope\DemosplanAddon\Contracts\Config\GlobalConfigInterface;
 use DemosEurope\DemosplanAddon\Contracts\Entities\CoreEntityInterface;
 use DemosEurope\DemosplanAddon\Contracts\Entities\EntityInterface;
+use DemosEurope\DemosplanAddon\Contracts\Exceptions\AddonResourceNotFoundException;
 use DemosEurope\DemosplanAddon\Contracts\Exceptions\DuplicateInternIdExceptionImterface;
 use DemosEurope\DemosplanAddon\Contracts\Exceptions\PersistResourceExceptionInterface;
 use DemosEurope\DemosplanAddon\Contracts\Exceptions\PropertyUpdateAccessExceptionInterface;
@@ -35,18 +36,17 @@ use EDT\Wrapping\Utilities\SchemaPathProcessor;
 use Error;
 use Exception;
 use InvalidArgumentException;
-use JsonSchema\Exception\ResourceNotFoundException;
 use League\Fractal\Manager;
 use League\Fractal\Resource\Item;
 use League\Fractal\Resource\ResourceAbstract;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Finder\Exception\AccessDeniedException;
 use Symfony\Component\HttpFoundation\Exception\BadRequestException;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Security\Core\Exception\SessionUnavailableException;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -231,7 +231,7 @@ abstract class APIController extends AbstractController
                     $status = Response::HTTP_UNAUTHORIZED;
                     $message = 'error.api.session';
                     break;
-                case $exception instanceof ResourceNotFoundException:
+                case $exception instanceof AddonResourceNotFoundException:
                     $status = Response::HTTP_NOT_FOUND;
                     break;
                 case in_array(PersistResourceExceptionInterface::class, $exceptionParentInterfaces, true):

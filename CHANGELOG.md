@@ -1,6 +1,9 @@
 # Changelog
 
 ## UNRELEASED
+- fix `APIController::handleApiError()` answering access denied and lost sessions with 400 instead of 401: it checked the Finder `AccessDeniedException` instead of the Security one
+- fix `APIController::handleApiError()` answering missing resources with 400 instead of 404: it checked the JsonSchema `ResourceNotFoundException` instead of `AddonResourceNotFoundException`
+
 ## v0.88 (2026-12-04)
 ### BREAKING CHANGES
 Removed the contract surface of features being retired from core. Consumers bumping to this version
