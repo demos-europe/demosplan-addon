@@ -1,6 +1,7 @@
 # Changelog
 
 ## UNRELEASED
+## v0.88 (2026-12-04)
 ### BREAKING CHANGES
 Removed the contract surface of features being retired from core. Consumers bumping to this version
 must drop references to the removed symbols (implements clauses, type hints, base classes, factory
