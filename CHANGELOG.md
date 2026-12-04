@@ -1,9 +1,6 @@
 # Changelog
 
 ## UNRELEASED
-### Changed
-- add pictogram copyright and alt text getters to ProcedureInterface
-
 ### BREAKING CHANGES
 Removed the contract surface of features being retired from core. Consumers bumping to this version
 must drop references to the removed symbols (implements clauses, type hints, base classes, factory
@@ -14,6 +11,32 @@ the interface.
 - removed `ProcedureInterface::getPlisId()` / `setPlisId()` and the `plisId` entries in `ProcedurePath` and `BaseProcedureResourceConfigBuilder`
 - removed `StatementInterface::getPrioritySort()`
 - removed `GlobalConfigInterface::getGatewayURLintern()` and `getXPlanLayerBaseUrl()`
+
+## v0.87 (2026-11-26)
+- add `getDescription()`/`setDescription()` to `TagInterface`: the optional plaintext description of a tag
+
+## v0.86 (2026-11-16)
+### Added
+- `Contracts\Services\CustomerUrlGeneratorInterface` generates absolute urls for the host of a given customer outside of a request
+
+## v0.85 (2026-10-30)
+- require PHP `^8.2.35 || ^8.3.36 || ^8.4.27` (PHP2Shell fixes, CVE-2026-109618/109619)
+- add `Contracts/Ai`: `AiModes::NONE`, `AiModeProviderInterface` (addons declare further modes and a default) and `AiModeResolverInterface` for the per-orga AI mode
+- add `getAiMode()`/`setAiMode()` to `OrgaInterface`
+
+## v0.84 (2026-10-19)
+- add `MailServiceInterface` so addons can queue mails via the core mail service
+
+## v0.83 (2026-09-23)
+### Changed
+- add new SegmentTagsChangedEventInterface
+- Core versions > v4.44.0 will depend on min this version
+- add pictogram copyright and alt text getters to ProcedureInterface
+- drop the `@deprecated` tag from `PermissionIdentifier`: it pointed at enums implementing
+  `PermissionIdentifierInterface`, which cannot express permission names that are first known at
+  runtime, e.g. read from an addon manifest. The class stays the right choice for those.
+- remove `CoreServiceInterface` from `SegmentServiceInterface`: addons no longer get the core service
+  through the segment service.
 
 ## v0.82 (2026-09-04)
 - Add `TagListCsvExportEventInterface`
