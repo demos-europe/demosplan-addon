@@ -39,7 +39,6 @@ use EDT\PathBuilding\PropertyAutoPathTrait;
  * @property-read UserRoleInCustomerPath $roleInCustomers
  * @property-read AddressPath $addresses
  * @property-read SurveyVotePath $surveyVotes
- * @property-read UserPath $twinUser
  * @property-read ProcedurePath $authorizedProcedures
  * @property-read End $providedByIdentityProvider
  */

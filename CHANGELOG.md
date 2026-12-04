@@ -1,6 +1,12 @@
 # Changelog
 
 ## UNRELEASED
+### Removed
+- `MasterToebInterface`, `MasterToebVersionInterface`, their entity paths and resource config builders, `OrgaInterface::getMasterToeb()`/`setMasterToeb()`
+- `UserInterface::getTwinUser()`/`hasTwinUser()`/`setTwinUser()`
+- `ProcedureInterface::getPlisId()`/`setPlisId()`
+- `StatementInterface::getPrioritySort()`
+- `GlobalConfigInterface::getGatewayURLintern()`/`getXPlanLayerBaseUrl()`
 
 ## v0.87 (2026-11-26)
 - add `getDescription()`/`setDescription()` to `TagInterface`: the optional plaintext description of a tag
