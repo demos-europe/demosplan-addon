@@ -37,35 +37,20 @@ class PermissionCondition
 {
     /**
      * @var array<non-empty-string, PermissionFilter>
-     *
-     * @Assert\All([
-     *     @Assert\NotNull(),
-     *     @Assert\Type(type="array"),
-     *     @PermissionFilterConstraint()
-     * ])
      */
+    #[Assert\All([new Assert\NotNull(), new Assert\Type(type: 'array'), new PermissionFilterConstraint()])]
     private array $customerConditions;
 
     /**
      * @var array<non-empty-string, PermissionFilter>
-     *
-     * @Assert\All([
-     *     @Assert\NotNull(),
-     *     @Assert\Type(type="array"),
-     *     @PermissionFilterConstraint()
-     * ])
      */
+    #[Assert\All([new Assert\NotNull(), new Assert\Type(type: 'array'), new PermissionFilterConstraint()])]
     private array $userConditions;
 
     /**
      * @var array<non-empty-string, PermissionFilter>
-     *
-     * @Assert\All([
-     *     @Assert\NotNull(),
-     *     @Assert\Type(type="array"),
-     *     @PermissionFilterConstraint()
-     * ])
      */
+    #[Assert\All([new Assert\NotNull(), new Assert\Type(type: 'array'), new PermissionFilterConstraint()])]
     private array $procedureConditions;
 
     /**

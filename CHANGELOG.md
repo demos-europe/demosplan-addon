@@ -1,6 +1,7 @@
 # Changelog
 
 ## UNRELEASED
+- fix `PermissionCondition` validation: constraints are declared as attributes and `PermissionFilterConstraint` is attribute-capable, docblock annotations are no longer read by Symfony 7
 - fix `APIController::handleApiError()` answering access denied and lost sessions with 400 instead of 401: it checked the Finder `AccessDeniedException` instead of the Security one
 - fix `APIController::handleApiError()` answering missing resources with 400 instead of 404: it checked the JsonSchema `ResourceNotFoundException` instead of `AddonResourceNotFoundException`
 

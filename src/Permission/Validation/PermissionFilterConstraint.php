@@ -4,11 +4,10 @@ declare(strict_types=1);
 
 namespace DemosEurope\DemosplanAddon\Permission\Validation;
 
+use Attribute;
 use Symfony\Component\Validator\Constraint;
 
-/**
- * @Annotation
- */
+#[Attribute]
 class PermissionFilterConstraint extends Constraint
 {
     public function validatedBy(): string
