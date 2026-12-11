@@ -43,6 +43,7 @@ interface OrgaTypeInterface extends UuidEntityInterface, CoreEntityInterface
         self::MUNICIPALITY             => [
             RoleInterface::PLANNING_AGENCY_ADMIN,
             RoleInterface::PLANNING_AGENCY_WORKER,
+            RoleInterface::PLANNING_AGENCY_INTAKE,
         ],
         self::PLANNING_AGENCY          => [
             RoleInterface::PRIVATE_PLANNING_AGENCY,

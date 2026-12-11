@@ -94,7 +94,7 @@ class PermissionConditionBuilder
             [],
             new AllApply([
                 // check ownership
-                new UserHasAnyRole(['RCOMAU', 'RMOPSA', 'RMOPSD', 'RMOPHA', 'RMOHAW']),
+                new UserHasAnyRole(['RCOMAU', 'RMOPSA', 'RMOPSD', 'RMOPEB', 'RMOPHA', 'RMOHAW']),
                 new UserIsAuthorized($procedureUserRestrictedAccess),
                 // check roles
                 new UserHasAnyRole($roles),
