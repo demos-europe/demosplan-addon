@@ -42,6 +42,13 @@ interface RoleInterface extends UuidEntityInterface, CoreEntityInterface
     public const PLANNING_AGENCY_WORKER = 'RMOPSD';
 
     /**
+     * Fachplaner-Eingangsbearbeitung GLAUTH Kommune: imports and splits statements.
+     *
+     * @const string
+     */
+    public const PLANNING_AGENCY_INTAKE = 'RMOPEB';
+
+    /**
      * Institutions-Koordination GPSORG.
      *
      * @const string
@@ -265,6 +272,7 @@ interface RoleInterface extends UuidEntityInterface, CoreEntityInterface
             self::PLANNING_AGENCY_ADMIN           => 'role.fpa',
             self::PLANNING_SUPPORTING_DEPARTMENT  => 'role.fpfb',
             self::PLANNING_AGENCY_WORKER          => 'role.fpsb',
+            self::PLANNING_AGENCY_INTAKE          => 'role.fpeb',
             self::PUBLIC_AGENCY_COORDINATION      => 'role.tbko',
             self::PUBLIC_AGENCY_WORKER            => 'role.tbsb',
             self::PUBLIC_AGENCY_SUPPORT           => 'role.tbmaster',
