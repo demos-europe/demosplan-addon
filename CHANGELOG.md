@@ -1,6 +1,7 @@
 # Changelog
 
 ## UNRELEASED
+- add `TagImportHeaderValidator` and `TagImportHeaderException` (implementing the new `TagImportHeaderExceptionInterface`): validate the header row of an imported tag file, shared by core and addons so both report the same unknown column titles (DPLAN-18221)
 - fix `APIController::handleApiError()` answering access denied and lost sessions with 400 instead of 401: it checked the Finder `AccessDeniedException` instead of the Security one
 - fix `APIController::handleApiError()` answering missing resources with 400 instead of 404: it checked the JsonSchema `ResourceNotFoundException` instead of `AddonResourceNotFoundException`
 
