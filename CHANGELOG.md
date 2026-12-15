@@ -1,6 +1,8 @@
 # Changelog
 
 ## UNRELEASED
+- add role `RoleInterface::PLANNING_AGENCY_INTAKE` (`RMOPEB`, Fachplanung-Eingangsbearbeitung) for importing and splitting statements; allowed for `OrgaTypeInterface::MUNICIPALITY`
+- `PermissionConditionBuilder::enableIfProcedureOwnedViaOrganisation()` counts `PLANNING_AGENCY_INTAKE` as a procedure-owning role; without it neither intake-only users nor users holding worker and intake together got addon permissions granted to the intake role
 - fix `APIController::handleApiError()` answering access denied and lost sessions with 400 instead of 401: it checked the Finder `AccessDeniedException` instead of the Security one
 - fix `APIController::handleApiError()` answering missing resources with 400 instead of 404: it checked the JsonSchema `ResourceNotFoundException` instead of `AddonResourceNotFoundException`
 
