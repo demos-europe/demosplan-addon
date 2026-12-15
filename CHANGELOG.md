@@ -1,6 +1,7 @@
 # Changelog
 
 ## UNRELEASED
+- `APIController::handleApiError()` answers an `AccessDeniedException` for logged-in users with 403 and `warning.access.denied` instead of 401 and the session message; requests without a logged-in user keep 401
 ## v0.89 (2026-12-15)
 - add role `RoleInterface::PLANNING_AGENCY_INTAKE` (`RMOPEB`, Fachplanung-Eingangsbearbeitung) for importing and splitting statements; allowed for `OrgaTypeInterface::MUNICIPALITY`
 - `PermissionConditionBuilder::enableIfProcedureOwnedViaOrganisation()` counts `PLANNING_AGENCY_INTAKE` as a procedure-owning role; without it neither intake-only users nor users holding worker and intake together got addon permissions granted to the intake role
