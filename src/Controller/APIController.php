@@ -7,6 +7,7 @@ namespace DemosEurope\DemosplanAddon\Controller;
 use DemosEurope\DemosplanAddon\Contracts\ApiRequest\ApiResourceServiceInterface;
 use DemosEurope\DemosplanAddon\Contracts\ApiRequest\Normalizer;
 use DemosEurope\DemosplanAddon\Contracts\Config\GlobalConfigInterface;
+use DemosEurope\DemosplanAddon\Contracts\CurrentUserInterface;
 use DemosEurope\DemosplanAddon\Contracts\Entities\CoreEntityInterface;
 use DemosEurope\DemosplanAddon\Contracts\Entities\EntityInterface;
 use DemosEurope\DemosplanAddon\Contracts\Exceptions\AddonResourceNotFoundException;
@@ -199,6 +200,22 @@ abstract class APIController extends AbstractController
         return new Response(null, Response::HTTP_NO_CONTENT, []);
     }
 
+    public static function getSubscribedServices(): array
+    {
+        return array_merge(parent::getSubscribedServices(), [
+            CurrentUserInterface::class => '?'.CurrentUserInterface::class,
+        ]);
+    }
+
+    private function isCurrentUserLoggedIn(): bool
+    {
+        if (!$this->container->has(CurrentUserInterface::class)) {
+            return false;
+        }
+
+        return $this->container->get(CurrentUserInterface::class)->getUser()->isLoggedIn();
+    }
+
     // @improve T16795
 
     /**
@@ -225,6 +242,10 @@ abstract class APIController extends AbstractController
                     $violations = $exception->getViolations();
 
                     $this->messageBag->addViolations($violations);
+                    break;
+                case $exception instanceof AccessDeniedException && $this->isCurrentUserLoggedIn():
+                    $status = Response::HTTP_FORBIDDEN;
+                    $message = 'warning.access.denied';
                     break;
                 case $exception instanceof SessionUnavailableException:
                 case $exception instanceof AccessDeniedException:
