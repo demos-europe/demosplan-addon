@@ -1,7 +1,7 @@
 # Changelog
 
 ## UNRELEASED
-- add `TagImportHeaderValidator` and `TagImportHeaderException` (implementing the new `TagImportHeaderExceptionInterface`): validate the header row of an imported tag file, shared by core and addons so both report the same unknown column titles (DPLAN-18221)
+- add `TagImportHeaderValidator` and `TagImportHeaderException` (implementing the new `TagImportHeaderExceptionInterface`): validate the header row of an imported tag file, shared by core and addons so both report the same unknown column titles
 
 ## v0.89 (2026-12-15)
 - add role `RoleInterface::PLANNING_AGENCY_INTAKE` (`RMOPEB`, Fachplanung-Eingangsbearbeitung) for importing and splitting statements; allowed for `OrgaTypeInterface::MUNICIPALITY`
