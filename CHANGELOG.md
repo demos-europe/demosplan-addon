@@ -1,6 +1,8 @@
 # Changelog
 
 ## UNRELEASED
+- add `TagImportHeaderValidator` and `TagImportHeaderException` (implementing the new `TagImportHeaderExceptionInterface`): validate the header row of an imported tag file, shared by core and addons so both report the same unknown column titles
+
 ## v0.89 (2026-12-15)
 - add role `RoleInterface::PLANNING_AGENCY_INTAKE` (`RMOPEB`, Fachplanung-Eingangsbearbeitung) for importing and splitting statements; allowed for `OrgaTypeInterface::MUNICIPALITY`
 - `PermissionConditionBuilder::enableIfProcedureOwnedViaOrganisation()` counts `PLANNING_AGENCY_INTAKE` as a procedure-owning role; without it neither intake-only users nor users holding worker and intake together got addon permissions granted to the intake role
