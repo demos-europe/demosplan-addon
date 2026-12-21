@@ -2,6 +2,7 @@
 
 ## UNRELEASED
 - add `release.sh`: sets the version in `CHANGELOG.md` and `composer.json`, commits, tags and pushes a release
+- add `TagImportHeaderValidator::TITLE_DESCRIPTION` (`Beschreibung`) and include it in `getCoreTitles()`: the optional description column of the tag import is accepted by core and addons
 
 ## v0.90 (2026-12-17)
 - add `TagImportHeaderValidator` and `TagImportHeaderException` (implementing the new `TagImportHeaderExceptionInterface`): validate the header row of an imported tag file, shared by core and addons so both report the same unknown column titles

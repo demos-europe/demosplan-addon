@@ -17,6 +17,7 @@ class TagImportHeaderValidator
 {
     public const TITLE_ASSIGNEE = 'Bearbeiter*in';
     public const TITLE_BOILERPLATE = 'Textbausteininhalt';
+    public const TITLE_DESCRIPTION = 'Beschreibung';
     public const TITLE_TAG = 'Schlagwortname';
     public const TITLE_TOPIC = 'Thema';
     public const TITLE_USE_BOILERPLATE = 'Textbaustein (ja/nein)';
@@ -40,6 +41,7 @@ class TagImportHeaderValidator
             self::TITLE_TOPIC,
             self::TITLE_TAG,
             self::TITLE_ASSIGNEE,
+            self::TITLE_DESCRIPTION,
             self::TITLE_USE_BOILERPLATE,
             self::TITLE_BOILERPLATE,
         ];
