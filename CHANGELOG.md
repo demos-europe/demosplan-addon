@@ -1,6 +1,7 @@
 # Changelog
 
 ## UNRELEASED
+- allow Symfony 7 next to Symfony 6: all `symfony/*` constraints are `6.*.* || 7.*.*`
 
 ## v0.90 (2026-12-17)
 - add `TagImportHeaderValidator` and `TagImportHeaderException` (implementing the new `TagImportHeaderExceptionInterface`): validate the header row of an imported tag file, shared by core and addons so both report the same unknown column titles
