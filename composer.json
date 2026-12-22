@@ -64,5 +64,5 @@
   "scripts": {
     "phpstan": "phpstan analyse"
   },
-  "version": "v0.90"
+  "version": "v0.91"
 }
