@@ -1,6 +1,7 @@
 # Changelog
 
 ## UNRELEASED
+- add `GetTopicalTagRelationsEventInterface`: batch variant of `GetTopicalTagRelationEventInterface` that asks for the topical state of many tags at once (tag id => is topical), so the answering addon needs one query instead of one per tag
 - add `release.sh`: sets the version in `CHANGELOG.md` and `composer.json`, commits, tags and pushes a release
 - add `TagImportHeaderValidator::TITLE_DESCRIPTION` (`Beschreibung`) and include it in `getCoreTitles()`: the optional description column of the tag import is accepted by core and addons
 
