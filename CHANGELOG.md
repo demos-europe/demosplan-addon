@@ -1,7 +1,7 @@
 # Changelog
 
 ## UNRELEASED
-- add `GetTopicalTagRelationsEventInterface`: batch variant of `GetTopicalTagRelationEventInterface` that asks for the topical state of many tags at once (tag id => is topical), so the answering addon needs one query instead of one per tag (DPLAN-18351)
+- add `GetTopicalTagRelationsEventInterface`: batch variant of `GetTopicalTagRelationEventInterface` that asks for the topical state of many tags at once (tag id => is topical), so the answering addon needs one query instead of one per tag
 
 ## v0.90 (2026-12-17)
 - add `TagImportHeaderValidator` and `TagImportHeaderException` (implementing the new `TagImportHeaderExceptionInterface`): validate the header row of an imported tag file, shared by core and addons so both report the same unknown column titles
